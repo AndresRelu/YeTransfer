@@ -1,0 +1,83 @@
+ YeTransfer Proyect: 
+
+Descripción del sistema
+
+El proyecto consiste en el desarrollo de un sistema de sincronización de portapapeles multiplataforma, cuyo objetivo es permitir el intercambio de contenido copiado entre distintos dispositivos de forma transparente y eficiente.
+
+En una primera etapa, el sistema estará enfocado exclusivamente en la sincronización de texto plano, dejando la sincronización de imágenes (por ejemplo, capturas de pantalla) como una segunda fase de desarrollo una vez validada la arquitectura base.
+
+Funcionamiento general
+
+El sistema se basa en un modelo híbrido de comunicación, capaz de adaptarse automáticamente al entorno de red en el que se encuentren los dispositivos:
+
+Modo LAN (local):
+Cuando los dispositivos se encuentren dentro de la misma red local y exista conectividad directa entre ellos, la sincronización del portapapeles se realizará mediante comunicación directa, minimizando latencia y evitando la dependencia de servicios externos.
+
+Modo nube (relay):
+En escenarios donde no sea posible la comunicación directa (por ejemplo, redes universitarias con NAT o firewalls restrictivos), el sistema utilizará un backend desplegado en la nube (a futuro, en esta fase inicial lo haremos todo en local) que actuará únicamente como un intermediario (relay) para reenviar los mensajes entre dispositivos.
+
+La selección entre LAN o nube deberá realizarse de forma automática, sin intervención del usuario.
+
+Arquitectura del sistema
+
+El sistema estará compuesto por los siguientes elementos principales:
+
+1. Aplicación de escritorio (Windows)
+
+Implementada como una aplicación local que se ejecuta en segundo plano.
+
+Contará con un listener del portapapeles capaz de detectar cambios cuando el usuario copie texto.
+
+Al detectar un cambio válido, el contenido será serializado y enviado a los dispositivos sincronizados.
+
+También será capaz de recibir contenido desde otros dispositivos e inyectarlo en el portapapeles del sistema operativo.
+
+2. Aplicación móvil (Android)
+
+Permitirá la sincronización del portapapeles entre el dispositivo móvil y otros equipos.
+
+Por restricciones del sistema operativo Android, la lectura del portapapeles se realizará cuando la aplicación se encuentre en primer plano.
+
+La aplicación podrá recibir contenido de forma pasiva y colocarlo en el portapapeles del dispositivo para su posterior pegado en otras aplicaciones.
+
+3. Backend (modo nube / relay)
+
+Desarrollado utilizando Python con FastAPI.
+
+Utilizará WebSockets como mecanismo principal de comunicación en tiempo real.
+
+Su función será exclusivamente reenviar mensajes entre los dispositivos conectados.
+
+No almacenará contenido del portapapeles ni realizará procesamiento sobre los datos.
+
+Actuará como solución de conectividad cuando la comunicación directa no esté disponible.
+
+Tecnologías base
+
+Backend: Python + FastAPI + WebSockets
+
+Aplicación de escritorio: Python (lógica principal) + ReactJS (interfaz gráfica)
+
+Aplicación móvil: Android (con React Native o módulos nativos según necesidad)
+
+Comunicación: WebSockets tanto en modo LAN como en modo nube
+
+En la fase inicial del proyecto, toda la comunicación se realizará en entornos controlados y locales con fines de prueba y validación.
+
+Escalabilidad y evolución futura
+
+El sistema está diseñado desde su base para ser escalable y extensible, permitiendo la incorporación de mejoras futuras sin necesidad de rediseñar la arquitectura principal. Entre las posibles extensiones se contemplan:
+
+Soporte para sincronización de imágenes (capturas de pantalla).
+
+Manejo de múltiples dispositivos simultáneamente.
+
+Cifrado de extremo a extremo.
+
+Mejoras en la detección automática de red.
+
+Compatibilidad con otros sistemas operativos.
+
+Todo debe diseñarse pensando con una seguridad básica, pero suficiente y buena
+
+Yo (el programador) iré aprendiendo cada cosa durante el desarrollo del proyecto, por lo que debe ser paso a paso cada minimo paso
